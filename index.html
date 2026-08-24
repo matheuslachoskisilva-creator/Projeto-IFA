@@ -5,1847 +5,517 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Água, Meio Ambiente e Saúde</title>
 <style>
-:root{
-  --blue:#0877c9;
-  --deep:#07538c;
-  --cyan:#14b8c4;
-  --green:#19a974;
-  --darkgreen:#087f5b;
-  --orange:#f59e0b;
-  --red:#e54b2f;
-  --purple:#7048e8;
-  --bg:#f4f9fc;
-  --text:#17324d;
-  --card:#ffffff;
-  --shadow:0 10px 30px rgba(9,65,105,.10);
-}
-*{
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-}
-/* CABEÇALHO */
-header{
-  background:linear-gradient(
-    135deg,
-    #07538c,
-    #0b91c8 60%,
-    #14b8c4
-  );
-  color:white;
-  padding:50px 20px 40px;
-  text-align:center;
-}
-header h1{
-  margin:0;
-  font-size:clamp(30px,5vw,52px);
-}
-header p{
-  max-width:850px;
-  margin:12px auto 0;
-  font-size:17px;
-}
-/* MENU */
-nav{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:white;
-  box-shadow:0 3px 14px rgba(0,0,0,.08);
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  padding:10px;
-  flex-wrap:wrap;
-}
-nav button{
-  border:0;
-  background:#eaf5fb;
-  color:var(--deep);
-  font-weight:bold;
-  padding:11px 16px;
-  border-radius:999px;
-  cursor:pointer;
-  transition:.2s;
-}
-nav button:hover,
-nav button.active{
-  background:var(--blue);
-  color:white;
-  transform:translateY(-2px);
-}
-/* CONTEÚDO */
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:35px 18px 60px;
-}
-.tab{
-  display:none;
-}
-.tab.active{
-  display:block;
-}
-.section-title{
-  text-align:center;
-  margin:10px 0 30px;
-}
-.section-title h2{
-  font-size:32px;
-  margin:0 0 5px;
-  color:var(--deep);
-}
-.section-title p{
-  margin:0;
-  color:#607585;
-}
-/* CARDS */
-.grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(300px,1fr));
-  gap:22px;
-}
-.card{
-  background:var(--card);
-  border-radius:20px;
-  padding:24px;
-  box-shadow:var(--shadow);
-  border:1px solid #e5eef3;
-}
-.card h3{
-  margin-top:0;
-  color:var(--deep);
-}
-.card p{
-  text-align:justify;
-}
-/* GRÁFICOS */
-.chart-wrap{
-  display:flex;
-  gap:20px;
-  align-items:center;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-.pie{
-  width:175px;
-  height:175px;
-  border-radius:50%;
-  position:relative;
-  box-shadow:
-  inset 0 0 0 1px rgba(0,0,0,.05);
-}
-.pie:after{
-  content:"";
-  position:absolute;
-  inset:28%;
-  background:white;
-  border-radius:50%;
-}
-.legend{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  min-width:145px;
-  font-size:14px;
-}
-.legend span{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-.dot{
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  display:inline-block;
-  flex:none;
-}
-.blue{
-  background:#3d69c9;
-}
-.red{
-  background:#e63717;
-}
-.orange{
-  background:#ff9d0a;
-}
-.green{
-  background:#0e9d1a;
-}
-.purple{
-  background:#7048e8;
-}
-/* INFORMAÇÕES */
-.info-grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(280px,1fr));
-  gap:20px;
-}
-
-.info-card{
-  background:white;
-  border-radius:20px;
-  padding:25px;
-  box-shadow:var(--shadow);
-  border-top:5px solid var(--blue);
-}
-
-.info-card.ete{
-  border-top-color:var(--green);
-}
-
-.info-card h3{
-  margin:0 0 10px;
-  color:var(--deep);
-}
-
-.info-card ul{
-  padding-left:22px;
-}
-
-.info-card li{
-  margin-bottom:8px;
-}
-
-/* ETAPAS */
-
-.steps{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-  margin-top:25px;
-}
-
-.step{
-  background:white;
-  padding:22px;
-  border-radius:18px;
-  box-shadow:var(--shadow);
-  border-left:5px solid var(--blue);
-}
-
-.step.ete-step{
-  border-left-color:var(--green);
-}
-
-.step-number{
-  display:inline-flex;
-  width:38px;
-  height:38px;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:var(--blue);
-  color:white;
-  font-weight:bold;
-  margin-bottom:10px;
-}
-
-.ete-step .step-number{
-  background:var(--green);
-}
-
-.step h3{
-  margin:5px 0;
-  color:var(--deep);
-}
-
-/* DESTAQUES */
-
-.highlight{
-  margin-top:25px;
-  padding:22px;
-  border-radius:18px;
-  background:
-  linear-gradient(135deg,#e6f7ff,#edfff7);
-  border-left:6px solid var(--cyan);
-}
-
-.warning{
-  background:#fff7e6;
-  border-left-color:var(--orange);
-}
-
-.success{
-  background:#e9fff5;
-  border-left-color:var(--green);
-}
-
-/* DOENÇAS */
-
-.disease-grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(230px,1fr));
-  gap:16px;
-  margin-top:20px;
-}
-
-.disease{
-  background:white;
-  padding:20px;
-  border-radius:16px;
-  box-shadow:
-  0 6px 20px rgba(9,65,105,.08);
-  transition:.2s;
-}
-
-.disease:hover{
-  transform:translateY(-4px);
-}
-
-.disease strong{
-  color:var(--deep);
-  display:block;
-  margin-bottom:6px;
-  font-size:18px;
-}
-
-/* TABELA */
-
-.table-container{
-  overflow-x:auto;
-  margin-top:20px;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  background:white;
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-}
-
-th{
-  background:var(--deep);
-  color:white;
-  padding:14px;
-  text-align:left;
-}
-
-td{
-  padding:13px;
-  border-bottom:1px solid #e5eef3;
-}
-
-tr:hover{
-  background:#f1f9fd;
-}
-
-/* CURIOSIDADES */
-
-.curiosity-grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(250px,1fr));
-  gap:18px;
-}
-
-.curiosity{
-  background:white;
-  padding:22px;
-  border-radius:18px;
-  box-shadow:var(--shadow);
-}
-
-.curiosity h3{
-  color:var(--purple);
-  margin-top:0;
-}
-
-/* NÚMEROS */
-
-.number-grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(180px,1fr));
-  gap:18px;
-  margin-bottom:25px;
-}
-
-.number{
-  background:white;
-  padding:22px;
-  text-align:center;
-  border-radius:18px;
-  box-shadow:var(--shadow);
-}
-
-.number strong{
-  display:block;
-  font-size:30px;
-  color:var(--blue);
-}
-
-/* FOOTER */
-
-footer{
-  text-align:center;
-  background:#073b62;
-  color:#d9eef9;
-  padding:30px 15px;
-}
-
-.small{
-  font-size:13px;
-  color:#a9c8d8;
-}
-
-/* MOBILE */
-
-@media(max-width:600px){
-
-  header{
-    padding:35px 15px;
-  }
-
-  header h1{
-    font-size:32px;
-  }
-
-  nav button{
-    font-size:13px;
-    padding:9px 12px;
-  }
-
-  main{
-    padding:25px 12px 50px;
-  }
-
-  .card,
-  .info-card{
-    padding:18px;
-  }
-
-  .pie{
-    width:145px;
-    height:145px;
-  }
-
-  .section-title h2{
-    font-size:27px;
-  }
-
-}
-
+:root{--blue:#0877c9;--deep:#07538c;--cyan:#14b8c4;--green:#19a974;--darkgreen:#087f5b;--orange:#f59e0b;--red:#e54b2f;--purple:#7048e8;--bg:#f4f9fc;--text:#17324d;--card:#ffffff;--shadow:0 10px 30px rgba(9,65,105,.10);}
+*{box-sizing:border-box;scroll-behavior:smooth;}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+header{background:linear-gradient(135deg,#07538c,#0b91c8 60%,#14b8c4);color:white;padding:50px 20px 40px;text-align:center;}
+header h1{margin:0;font-size:clamp(30px,5vw,52px);}
+header p{max-width:850px;margin:12px auto 0;font-size:17px;}
+nav{position:sticky;top:0;z-index:100;background:white;box-shadow:0 3px 14px rgba(0,0,0,.08);display:flex;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap;}
+nav button{border:0;background:#eaf5fb;color:var(--deep);font-weight:bold;padding:11px 16px;border-radius:999px;cursor:pointer;transition:.2s;}
+nav button:hover,nav button.active{background:var(--blue);color:white;transform:translateY(-2px);}
+main{max-width:1200px;margin:auto;padding:35px 18px 60px;}
+.tab{display:none;}
+.tab.active{display:block;}
+.section-title{text-align:center;margin:10px 0 30px;}
+.section-title h2{font-size:32px;margin:0 0 5px;color:var(--deep);}
+.section-title p{margin:0;color:#607585;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--shadow);border:1px solid #e5eef3;}
+.card h3{margin-top:0;color:var(--deep);}
+.card p{text-align:justify;}
+.chart-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.pie{width:175px;height:175px;border-radius:50%;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
+.pie:after{content:"";position:absolute;inset:28%;background:white;border-radius:50%;}
+.legend{display:flex;flex-direction:column;gap:8px;min-width:145px;font-size:14px;}
+.legend span{display:flex;align-items:center;gap:7px;}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none;}
+.blue{background:#3d69c9;}
+.red{background:#e63717;}
+.orange{background:#ff9d0a;}
+.green{background:#0e9d1a;}
+.purple{background:#7048e8;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.info-card{background:white;border-radius:20px;padding:25px;box-shadow:var(--shadow);border-top:5px solid var(--blue);}
+.info-card.ete{border-top-color:var(--green);}
+.info-card h3{margin:0 0 10px;color:var(--deep);}
+.info-card ul{padding-left:22px;}
+.info-card li{margin-bottom:8px;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px;}
+.step{background:white;padding:22px;border-radius:18px;box-shadow:var(--shadow);border-left:5px solid var(--blue);}
+.step.ete-step{border-left-color:var(--green);}
+.step-number{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:50%;background:var(--blue);color:white;font-weight:bold;margin-bottom:10px;}
+.ete-step .step-number{background:var(--green);}
+.step h3{margin:5px 0;color:var(--deep);}
+.highlight{margin-top:25px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#e6f7ff,#edfff7);border-left:6px solid var(--cyan);}
+.warning{background:#fff7e6;border-left-color:var(--orange);}
+.success{background:#e9fff5;border-left-color:var(--green);}
+.disease-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px;}
+.disease{background:white;padding:20px;border-radius:16px;box-shadow:0 6px 20px rgba(9,65,105,.08);transition:.2s;}
+.disease:hover{transform:translateY(-4px);}
+.disease strong{color:var(--deep);display:block;margin-bottom:6px;font-size:18px;}
+.table-container{overflow-x:auto;margin-top:20px;}
+table{width:100%;border-collapse:collapse;background:white;border-radius:15px;overflow:hidden;box-shadow:var(--shadow);}
+th{background:var(--deep);color:white;padding:14px;text-align:left;}
+td{padding:13px;border-bottom:1px solid #e5eef3;}
+tr:hover{background:#f1f9fd;}
+.curiosity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.curiosity{background:white;padding:22px;border-radius:18px;box-shadow:var(--shadow);}
+.curiosity h3{color:var(--purple);margin-top:0;}
+.number-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:25px;}
+.number{background:white;padding:22px;text-align:center;border-radius:18px;box-shadow:var(--shadow);}
+.number strong{display:block;font-size:30px;color:var(--blue);}
+footer{text-align:center;background:#073b62;color:#d9eef9;padding:30px 15px;}
+.small{font-size:13px;color:#a9c8d8;}
+@media(max-width:600px){header{padding:35px 15px;}header h1{font-size:32px;}nav button{font-size:13px;padding:9px 12px;}main{padding:25px 12px 50px;}.card,.info-card{padding:18px;}.pie{width:145px;height:145px;}.section-title h2{font-size:27px;}}
 </style>
 </head>
-
 <body>
-
-
-<!-- CABEÇALHO -->
-
 <header>
-
-<h1>💧 Água, Meio Ambiente e Saúde</h1>
-
-<p>
-Projeto interdisciplinar de Química e Biologia sobre
-água, saneamento, tratamento, meio ambiente,
-hábitos de consumo e doenças veiculadas pela água.
-</p>
-
+<h1>Água, Meio Ambiente e Saúde</h1>
+<p>Projeto interdisciplinar de Química e Biologia sobre água, saneamento, tratamento, meio ambiente, hábitos de consumo e doenças veiculadas pela água.</p>
 </header>
-
-
-<!-- MENU -->
-
 <nav>
-
-<button class="active"
-onclick="showTab('inicio',this)">
-🏠 Início
-</button>
-
-<button onclick="showTab('pesquisa',this)">
-📊 Pesquisa
-</button>
-
-<button onclick="showTab('quimica',this)">
-🧪 Química
-</button>
-
-<button onclick="showTab('biologia',this)">
-🧬 Biologia
-</button>
-
-<button onclick="showTab('saneamento',this)">
-🚰 Saneamento
-</button>
-
-<button onclick="showTab('meioambiente',this)">
-🌎 Meio Ambiente
-</button>
-
-<button onclick="showTab('curiosidades',this)">
-💡 Curiosidades
-</button>
-
+<button class="active" onclick="showTab('inicio',this)">Início</button>
+<button onclick="showTab('pesquisa',this)">Pesquisa</button>
+<button onclick="showTab('quimica',this)">Química</button>
+<button onclick="showTab('biologia',this)">Biologia</button>
+<button onclick="showTab('saneamento',this)">Saneamento</button>
+<button onclick="showTab('meioambiente',this)">Meio Ambiente</button>
+<button onclick="showTab('curiosidades',this)">Curiosidades</button>
 </nav>
-
-
 <main>
-
-
-<!-- INÍCIO -->
-
 <section id="inicio" class="tab active">
-
 <div class="section-title">
-
-<h2>💧 Por que a água é tão importante?</h2>
-
-<p>
-A água é essencial para a vida e para o funcionamento dos ecossistemas.
-</p>
-
+<h2>Por que a água é tão importante?</h2>
+<p>A água é essencial para a vida e para o funcionamento dos ecossistemas.</p>
 </div>
-
-
 <div class="number-grid">
-
-<div class="number">
-<strong>109</strong>
-Respostas na pesquisa
+<div class="number"><strong>109</strong>Respostas na pesquisa</div>
+<div class="number"><strong></strong>Recurso essencial</div>
+<div class="number"><strong></strong>Tratamento químico</div>
+<div class="number"><strong></strong>Saúde e prevenção</div>
 </div>
-
-<div class="number">
-<strong>💧</strong>
-Recurso essencial
-</div>
-
-<div class="number">
-<strong>🧪</strong>
-Tratamento químico
-</div>
-
-<div class="number">
-<strong>🧬</strong>
-Saúde e prevenção
-</div>
-
-</div>
-
-
 <div class="grid">
-
 <article class="card">
-
-<h3>🌱 Importância para a vida</h3>
-
-<p>
-A água participa de praticamente todos os processos
-essenciais à vida. Ela está presente nos organismos,
-nas plantas, nos animais e nos ambientes naturais.
-</p>
-
-<p>
-Também é utilizada na agricultura, na produção de
-alimentos, na indústria, na geração de energia,
-na higiene e no consumo humano.
-</p>
-
+<h3>Importância para a vida</h3>
+<p>A água participa de praticamente todos os processos essenciais à vida. Ela está presente nos organismos, nas plantas, nos animais e nos ambientes naturais.</p>
+<p>Também é utilizada na agricultura, na produção de alimentos, na indústria, na geração de energia, na higiene e no consumo humano.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🏙️ Água e sociedade</h3>
-
-<p>
-O acesso à água tratada e ao saneamento básico
-é importante para a saúde pública e para a qualidade
-de vida da população.
-</p>
-
-<p>
-Quando a água é contaminada, podem surgir problemas
-ambientais e doenças.
-</p>
-
+<h3>Água e sociedade</h3>
+<p>O acesso à água tratada e ao saneamento básico é importante para a saúde pública e para a qualidade de vida da população.</p>
+<p>Quando a água é contaminada, podem surgir problemas ambientais e doenças.</p>
 </article>
-
-
 <article class="card">
-
-<h3>♻️ Uso consciente</h3>
-
-<p>
-Economizar água não significa deixar de utilizá-la,
-mas evitar desperdícios e utilizar esse recurso
-de maneira responsável.
-</p>
-
+<h3>Uso consciente</h3>
+<p>Economizar água não significa deixar de utilizá-la, mas evitar desperdícios e utilizar esse recurso de maneira responsável.</p>
 <ul>
-
 <li>Fechar a torneira.</li>
 <li>Consertar vazamentos.</li>
 <li>Evitar banhos muito demorados.</li>
 <li>Reutilizar água quando possível.</li>
 <li>Não jogar lixo nos rios.</li>
-
 </ul>
-
 </article>
-
 </div>
-
-
 <div class="highlight">
-
-<b>💡 Ideia principal:</b>
-
-Preservar a água depende tanto de ações individuais
-quanto de políticas públicas, saneamento adequado
-e proteção dos recursos naturais.
-
+<b>Ideia principal:</b> Preservar a água depende tanto de ações individuais quanto de políticas públicas, saneamento adequado e proteção dos recursos naturais.
 </div>
-
 </section>
-
-
-
-<!-- PESQUISA -->
-
 <section id="pesquisa" class="tab">
-
 <div class="section-title">
-
-<h2>📊 Resultados da pesquisa</h2>
-
-<p>
-Resultados baseados nas 109 respostas apresentadas.
-</p>
-
+<h2>Resultados da pesquisa</h2>
+<p>Resultados baseados nas 109 respostas apresentadas.</p>
 </div>
-
-
 <div class="grid">
-
-
-<!-- ROUPAS -->
-
 <article class="card">
-
-<h3>👕 Roupas novas por semestre</h3>
-
+<h3>Roupas novas por semestre</h3>
 <div class="chart-wrap">
-
-<div class="pie"
-style="background:conic-gradient(
-#3d69c9 0 30.3%,
-#e63717 30.3% 78%,
-#ff9d0a 78% 100%
-)">
-</div>
-
+<div class="pie" style="background:conic-gradient(#3d69c9 0 30.3%,#e63717 30.3% 78%,#ff9d0a 78% 100%)"></div>
 <div class="legend">
-
-<span>
-<i class="dot blue"></i>
-0 a 1 peça — <b>30,3%</b>
-</span>
-
-<span>
-<i class="dot red"></i>
-2 a 5 peças — <b>47,7%</b>
-</span>
-
-<span>
-<i class="dot orange"></i>
-Mais de 5 — <b>22%</b>
-</span>
-
+<span><i class="dot blue"></i>0 a 1 peça — <b>30,3%</b></span>
+<span><i class="dot red"></i>2 a 5 peças — <b>47,7%</b></span>
+<span><i class="dot orange"></i>Mais de 5 — <b>22%</b></span>
 </div>
 </div>
-
-<p>
-O consumo de roupas também está relacionado ao
-uso de água e de matérias-primas durante a produção.
-</p>
-
+<p>O consumo de roupas também está relacionado ao uso de água e de matérias-primas durante a produção.</p>
 </article>
-
-
-<!-- DESCARTE -->
-
 <article class="card">
-
-<h3>🛢️ Descarte de óleo e medicamentos</h3>
-
+<h3>Descarte de óleo e medicamentos</h3>
 <div class="chart-wrap">
-
-<div class="pie"
-style="background:conic-gradient(
-#3d69c9 0 19.3%,
-#e63717 19.3% 53.2%,
-#ff9d0a 53.2% 100%
-)">
-</div>
-
+<div class="pie" style="background:conic-gradient(#3d69c9 0 19.3%,#e63717 19.3% 53.2%,#ff9d0a 53.2% 100%)"></div>
 <div class="legend">
-
-<span>
-<i class="dot blue"></i>
-Ralo/pia/vaso — <b>19,3%</b>
-</span>
-
-<span>
-<i class="dot red"></i>
-Lixo comum — <b>33,9%</b>
-</span>
-
-<span>
-<i class="dot orange"></i>
-Pontos de coleta — <b>46,8%</b>
-</span>
-
+<span><i class="dot blue"></i>Ralo/pia/vaso — <b>19,3%</b></span>
+<span><i class="dot red"></i>Lixo comum — <b>33,9%</b></span>
+<span><i class="dot orange"></i>Pontos de coleta — <b>46,8%</b></span>
 </div>
 </div>
-
-<p>
-O descarte incorreto pode contribuir para a
-contaminação da água e do solo.
-</p>
-
+<p>O descarte incorreto pode contribuir para a contaminação da água e do solo.</p>
 </article>
-
-
-<!-- CARNE -->
-
 <article class="card">
-
-<h3>🥩 Consumo de carne bovina</h3>
-
+<h3>Consumo de carne bovina</h3>
 <div class="chart-wrap">
-
-<div class="pie"
-style="background:conic-gradient(
-#3d69c9 0 18.3%,
-#e63717 18.3% 58.7%,
-#ff9d0a 58.7% 87.1%,
-#0e9d1a 87.1% 100%
-)">
-</div>
-
+<div class="pie" style="background:conic-gradient(#3d69c9 0 18.3%,#e63717 18.3% 58.7%,#ff9d0a 58.7% 87.1%,#0e9d1a 87.1% 100%)"></div>
 <div class="legend">
-
-<span>
-<i class="dot blue"></i>
-Todos os dias — <b>18,3%</b>
-</span>
-
-<span>
-<i class="dot red"></i>
-3 a 4 vezes — <b>40,4%</b>
-</span>
-
-<span>
-<i class="dot orange"></i>
-1 a 2 vezes — <b>28,4%</b>
-</span>
-
-<span>
-<i class="dot green"></i>
-Raramente/nunca — <b>12,8%</b>
-</span>
-
+<span><i class="dot blue"></i>Todos os dias — <b>18,3%</b></span>
+<span><i class="dot red"></i>3 a 4 vezes — <b>40,4%</b></span>
+<span><i class="dot orange"></i>1 a 2 vezes — <b>28,4%</b></span>
+<span><i class="dot green"></i>Raramente/nunca — <b>12,8%</b></span>
 </div>
 </div>
-
-<p>
-A produção de alimentos possui relação com o consumo
-de recursos naturais, incluindo água.
-</p>
-
+<p>A produção de alimentos possui relação com o consumo de recursos naturais, incluindo água.</p>
 </article>
-
-
-<!-- BANHO -->
-
 <article class="card">
-
-<h3>🚿 Tempo médio de banho</h3>
-
+<h3>Tempo médio de banho</h3>
 <div class="chart-wrap">
-
-<div class="pie"
-style="background:conic-gradient(
-#3d69c9 0 10.1%,
-#e63717 10.1% 41.3%,
-#ff9d0a 41.3% 74.3%,
-#0e9d1a 74.3% 100%
-)">
-</div>
-
+<div class="pie" style="background:conic-gradient(#3d69c9 0 10.1%,#e63717 10.1% 41.3%,#ff9d0a 41.3% 74.3%,#0e9d1a 74.3% 100%)"></div>
 <div class="legend">
-
-<span>
-<i class="dot blue"></i>
-Até 5 min — <b>10,1%</b>
-</span>
-
-<span>
-<i class="dot red"></i>
-5 a 10 min — <b>31,2%</b>
-</span>
-
-<span>
-<i class="dot orange"></i>
-10 a 15 min — <b>33%</b>
-</span>
-
-<span>
-<i class="dot green"></i>
-Mais de 15 min — <b>25,7%</b>
-</span>
-
+<span><i class="dot blue"></i>Até 5 min — <b>10,1%</b></span>
+<span><i class="dot red"></i>5 a 10 min — <b>31,2%</b></span>
+<span><i class="dot orange"></i>10 a 15 min — <b>33%</b></span>
+<span><i class="dot green"></i>Mais de 15 min — <b>25,7%</b></span>
 </div>
 </div>
-
-<p>
-Reduzir alguns minutos do banho pode ajudar a
-diminuir o desperdício de água.
-</p>
-
+<p>Reduzir alguns minutos do banho pode ajudar a diminuir o desperdício de água.</p>
 </article>
-
-
-<!-- VAZAMENTOS -->
-
 <article class="card">
-
-<h3>🔧 Vazamentos</h3>
-
+<h3>Vazamentos</h3>
 <div class="chart-wrap">
-
-<div class="pie"
-style="background:conic-gradient(
-#3d69c9 0 46.8%,
-#e63717 46.8% 67%,
-#ff9d0a 67% 100%
-)">
-</div>
-
+<div class="pie" style="background:conic-gradient(#3d69c9 0 46.8%,#e63717 46.8% 67%,#ff9d0a 67% 100%)"></div>
 <div class="legend">
-
-<span>
-<i class="dot blue"></i>
-Sim — <b>46,8%</b>
-</span>
-
-<span>
-<i class="dot red"></i>
-Não — <b>20,2%</b>
-</span>
-
-<span>
-<i class="dot orange"></i>
-Nunca reparei — <b>33%</b>
-</span>
-
+<span><i class="dot blue"></i>Sim — <b>46,8%</b></span>
+<span><i class="dot red"></i>Não — <b>20,2%</b></span>
+<span><i class="dot orange"></i>Nunca reparei — <b>33%</b></span>
 </div>
 </div>
-
 </article>
-
-
-<!-- TORNEIRA -->
-
 <article class="card">
-
-<h3>🚰 Torneira ao escovar os dentes</h3>
-
+<h3>Torneira ao escovar os dentes</h3>
 <div class="chart-wrap">
-
-<div class="pie"
-style="background:conic-gradient(
-#3d69c9 0 60.6%,
-#e63717 60.6% 86.3%,
-#ff9d0a 86.3% 100%
-)">
-</div>
-
+<div class="pie" style="background:conic-gradient(#3d69c9 0 60.6%,#e63717 60.6% 86.3%,#ff9d0a 86.3% 100%)"></div>
 <div class="legend">
-
-<span>
-<i class="dot blue"></i>
-Sim, sempre — <b>60,6%</b>
-</span>
-
-<span>
-<i class="dot red"></i>
-Às vezes — <b>25,7%</b>
-</span>
-
-<span>
-<i class="dot orange"></i>
-Não — <b>13,8%</b>
-</span>
-
+<span><i class="dot blue"></i>Sim, sempre — <b>60,6%</b></span>
+<span><i class="dot red"></i>Às vezes — <b>25,7%</b></span>
+<span><i class="dot orange"></i>Não — <b>13,8%</b></span>
 </div>
 </div>
-
 </article>
-
 </div>
-
-
 <div class="highlight">
-
-<b>📌 Análise da pesquisa</b>
-
-<p>
-Os resultados mostram que os participantes possuem
-hábitos diferentes relacionados ao consumo e à
-preservação da água.
-</p>
-
-<p>
-Um resultado positivo é que 60,6% afirmam fechar
-sempre a torneira ao escovar os dentes.
-</p>
-
-<p>
-Por outro lado, os dados sobre vazamentos e descarte
-de resíduos mostram que ainda existe espaço para
-melhorar os hábitos ambientais.
-</p>
-
+<b>Análise da pesquisa</b>
+<p>Os resultados mostram que os participantes possuem hábitos diferentes relacionados ao consumo e à preservação da água.</p>
+<p>Um resultado positivo é que 60,6% afirmam fechar sempre a torneira ao escovar os dentes.</p>
+<p>Por outro lado, os dados sobre vazamentos e descarte de resíduos mostram que ainda existe espaço para melhorar os hábitos ambientais.</p>
 </div>
-
 </section>
-
-
-
-<!-- QUÍMICA -->
-
 <section id="quimica" class="tab">
-
 <div class="section-title">
-
-<h2>🧪 Química — ETA e ETE</h2>
-
-<p>
-Os processos químicos e biológicos utilizados no
-tratamento da água e do esgoto.
-</p>
-
+<h2>Química — ETA e ETE</h2>
+<p>Os processos químicos e biológicos utilizados no tratamento da água e do esgoto.</p>
 </div>
-
-
 <div class="info-grid">
-
 <article class="info-card">
-
-<h3>💧 ETA — Estação de Tratamento de Água</h3>
-
-<p>
-A ETA é responsável pelo tratamento da água bruta
-retirada de rios, represas ou outros mananciais.
-</p>
-
-<p>
-O objetivo é remover partículas, substâncias
-indesejadas e microrganismos, produzindo água
-adequada para o abastecimento da população.
-</p>
-
+<h3>ETA — Estação de Tratamento de Água</h3>
+<p>A ETA é responsável pelo tratamento da água bruta retirada de rios, represas ou outros mananciais.</p>
+<p>O objetivo é remover partículas, substâncias indesejadas e microrganismos, produzindo água adequada para o abastecimento da população.</p>
 </article>
-
-
 <article class="info-card ete">
-
-<h3>♻️ ETE — Estação de Tratamento de Esgoto</h3>
-
-<p>
-A ETE recebe o esgoto produzido nas residências,
-comércios e outras atividades.
-</p>
-
-<p>
-O tratamento reduz a quantidade de matéria orgânica,
-sólidos e outros poluentes antes que o efluente tratado
-seja devolvido ao ambiente.
-</p>
-
+<h3>ETE — Estação de Tratamento de Esgoto</h3>
+<p>A ETE recebe o esgoto produzido nas residências, comércios e outras atividades.</p>
+<p>O tratamento reduz a quantidade de matéria orgânica, sólidos e outros poluentes antes que o efluente tratado seja devolvido ao ambiente.</p>
 </article>
-
 </div>
-
-
-<h2>🔵 Etapas de uma ETA</h2>
-
-
+<h2>Etapas de uma ETA</h2>
 <div class="steps">
-
-
 <div class="step">
-
 <div class="step-number">1</div>
-
 <h3>Captação</h3>
-
-<p>
-A água é retirada de um manancial, como rio,
-represa ou lago, e encaminhada para a estação.
-</p>
-
+<p>A água é retirada de um manancial, como rio, represa ou lago, e encaminhada para a estação.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">2</div>
-
 <h3>Coagulação</h3>
-
-<p>
-São adicionadas substâncias coagulantes que ajudam
-a desestabilizar partículas muito pequenas presentes
-na água.
-</p>
-
+<p>São adicionadas substâncias coagulantes que ajudam a desestabilizar partículas muito pequenas presentes na água.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">3</div>
-
 <h3>Floculação</h3>
-
-<p>
-A água é misturada de maneira controlada para que
-as partículas se unam e formem flocos maiores.
-</p>
-
+<p>A água é misturada de maneira controlada para que as partículas se unam e formem flocos maiores.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">4</div>
-
 <h3>Decantação</h3>
-
-<p>
-Os flocos mais pesados se depositam no fundo
-dos tanques pela ação da gravidade.
-</p>
-
+<p>Os flocos mais pesados se depositam no fundo dos tanques pela ação da gravidade.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">5</div>
-
 <h3>Filtração</h3>
-
-<p>
-A água passa por filtros que ajudam a remover
-partículas que permaneceram após a decantação.
-</p>
-
+<p>A água passa por filtros que ajudam a remover partículas que permaneceram após a decantação.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">6</div>
-
 <h3>Desinfecção</h3>
-
-<p>
-A desinfecção reduz microrganismos que podem
-causar doenças. O cloro é um dos produtos
-utilizados nesse processo.
-</p>
-
+<p>A desinfecção reduz microrganismos que podem causar doenças. O cloro é um dos produtos utilizados nesse processo.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">7</div>
-
 <h3>Controle do pH</h3>
-
-<p>
-O pH pode ser ajustado para ajudar a manter
-a qualidade da água e o funcionamento adequado
-do sistema.
-</p>
-
+<p>O pH pode ser ajustado para ajudar a manter a qualidade da água e o funcionamento adequado do sistema.</p>
 </div>
-
-
 <div class="step">
-
 <div class="step-number">8</div>
-
 <h3>Distribuição</h3>
-
-<p>
-Depois de tratada e analisada, a água é encaminhada
-para o sistema de abastecimento.
-</p>
-
+<p>Depois de tratada e analisada, a água é encaminhada para o sistema de abastecimento.</p>
 </div>
-
 </div>
-
-
-<h2>🟢 Etapas de uma ETE</h2>
-
-
+<h2>Etapas de uma ETE</h2>
 <div class="steps">
-
-
 <div class="step ete-step">
-
 <div class="step-number">1</div>
-
 <h3>Gradeamento</h3>
-
-<p>
-Retém objetos maiores, como plásticos, papéis,
-tecidos e outros resíduos sólidos.
-</p>
-
+<p>Retém objetos maiores, como plásticos, papéis, tecidos e outros resíduos sólidos.</p>
 </div>
-
-
 <div class="step ete-step">
-
 <div class="step-number">2</div>
-
 <h3>Desarenação</h3>
-
-<p>
-Remove areia e partículas minerais que podem
-prejudicar os equipamentos da estação.
-</p>
-
+<p>Remove areia e partículas minerais que podem prejudicar os equipamentos da estação.</p>
 </div>
-
-
 <div class="step ete-step">
-
 <div class="step-number">3</div>
-
 <h3>Decantação primária</h3>
-
-<p>
-Parte dos sólidos suspensos se deposita no fundo
-dos tanques.
-</p>
-
+<p>Parte dos sólidos suspensos se deposita no fundo dos tanques.</p>
 </div>
-
-
 <div class="step ete-step">
-
 <div class="step-number">4</div>
-
 <h3>Tratamento biológico</h3>
-
-<p>
-Microrganismos ajudam a decompor parte da
-matéria orgânica presente no esgoto.
-</p>
-
+<p>Microrganismos ajudam a decompor parte da matéria orgânica presente no esgoto.</p>
 </div>
-
-
 <div class="step ete-step">
-
 <div class="step-number">5</div>
-
 <h3>Decantação secundária</h3>
-
-<p>
-O lodo formado durante o tratamento biológico
-é separado do líquido.
-</p>
-
+<p>O lodo formado durante o tratamento biológico é separado do líquido.</p>
 </div>
-
-
 <div class="step ete-step">
-
 <div class="step-number">6</div>
-
 <h3>Tratamento final</h3>
-
-<p>
-Dependendo do sistema, podem ser realizados
-processos adicionais antes do lançamento
-do efluente tratado.
-</p>
-
+<p>Dependendo do sistema, podem ser realizados processos adicionais antes do lançamento do efluente tratado.</p>
 </div>
-
 </div>
-
-
 <div class="highlight">
-
-<b>🧪 Onde entra a Química?</b>
-
-<p>
-A Química está presente no controle do pH,
-na coagulação, na desinfecção e no monitoramento
-de diversas características da água.
-</p>
-
-<p>
-Já na ETE, conhecimentos de Química ajudam a
-compreender as transformações da matéria orgânica,
-a composição do esgoto e os processos utilizados
-para reduzir os poluentes.
-</p>
-
+<b>Onde entra a Química?</b>
+<p>A Química está presente no controle do pH, na coagulação, na desinfecção e no monitoramento de diversas características da água.</p>
+<p>Já na ETE, conhecimentos de Química ajudam a compreender as transformações da matéria orgânica, a composição do esgoto e os processos utilizados para reduzir os poluentes.</p>
 </div>
-
 </section>
-
-
-
-<!-- BIOLOGIA -->
-
 <section id="biologia" class="tab">
-
 <div class="section-title">
-
-<h2>🧬 Biologia — Doenças veiculadas pela água</h2>
-
-<p>
-Doenças relacionadas ao consumo ou contato com água contaminada.
-</p>
-
+<h2>Biologia — Doenças veiculadas pela água</h2>
+<p>Doenças relacionadas ao consumo ou contato com água contaminada.</p>
 </div>
-
-
 <div class="card">
-
-<p>
-As doenças relacionadas à água podem ser causadas
-por diferentes organismos, como bactérias, vírus,
-protozoários e outros agentes infecciosos.
-</p>
-
-<p>
-A transmissão pode ocorrer principalmente quando
-água ou alimentos são contaminados e consumidos,
-ou quando pessoas entram em contato com determinados
-ambientes contaminados.
-</p>
-
+<p>As doenças relacionadas à água podem ser causadas por diferentes organismos, como bactérias, vírus, protozoários e outros agentes infecciosos.</p>
+<p>A transmissão pode ocorrer principalmente quando água ou alimentos são contaminados e consumidos, ou quando pessoas entram em contato com determinados ambientes contaminados.</p>
 </div>
-
-
 <div class="disease-grid">
-
-
 <article class="disease">
-
-<strong>🦠 Cólera</strong>
-
-<p>
-Doença bacteriana que pode provocar diarreia intensa
-e levar à desidratação.
-</p>
-
-<p>
-<b>Prevenção:</b> água tratada, saneamento e higiene.
-</p>
-
+<strong>Cólera</strong>
+<p>Doença bacteriana que pode provocar diarreia intensa e levar à desidratação.</p>
+<p><b>Prevenção:</b> água tratada, saneamento e higiene.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🧫 Leptospirose</strong>
-
-<p>
-Pode ocorrer pelo contato com água ou lama contaminada
-pela urina de animais infectados.
-</p>
-
-<p>
-É especialmente importante em situações de enchentes.
-</p>
-
+<strong>Leptospirose</strong>
+<p>Pode ocorrer pelo contato com água ou lama contaminada pela urina de animais infectados.</p>
+<p>É especialmente importante em situações de enchentes.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🧬 Hepatite A</strong>
-
-<p>
-Infecção viral que pode ser transmitida pela ingestão
-de água ou alimentos contaminados.
-</p>
-
-<p>
-<b>Prevenção:</b> higiene, saneamento e vacinação.
-</p>
-
+<strong>Hepatite A</strong>
+<p>Infecção viral que pode ser transmitida pela ingestão de água ou alimentos contaminados.</p>
+<p><b>Prevenção:</b> higiene, saneamento e vacinação.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🔬 Giardíase</strong>
-
-<p>
-Infecção causada por um protozoário que pode provocar
-problemas intestinais.
-</p>
-
+<strong>Giardíase</strong>
+<p>Infecção causada por um protozoário que pode provocar problemas intestinais.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🧫 Amebíase</strong>
-
-<p>
-Infecção causada por um protozoário que pode afetar
-o intestino.
-</p>
-
+<strong>Amebíase</strong>
+<p>Infecção causada por um protozoário que pode afetar o intestino.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🦟 Dengue</strong>
-
-<p>
-É transmitida pelo mosquito Aedes aegypti.
-A água parada pode servir como local para reprodução
-do mosquito.
-</p>
-
+<strong>Dengue</strong>
+<p>É transmitida pelo mosquito Aedes aegypti. A água parada pode servir como local para reprodução do mosquito.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🦠 Febre tifoide</strong>
-
-<p>
-Doença bacteriana associada principalmente ao consumo
-de água ou alimentos contaminados.
-</p>
-
+<strong>Febre tifoide</strong>
+<p>Doença bacteriana associada principalmente ao consumo de água ou alimentos contaminados.</p>
 </article>
-
-
 <article class="disease">
-
-<strong>🧫 Esquistossomose</strong>
-
-<p>
-Doença parasitária relacionada ao contato com água
-doce contaminada em determinadas condições.
-</p>
-
+<strong>Esquistossomose</strong>
+<p>Doença parasitária relacionada ao contato com água doce contaminada em determinadas condições.</p>
 </article>
-
 </div>
-
-
 <div class="highlight success">
-
-<b>🛡️ Principais formas de prevenção</b>
-
+<b>Principais formas de prevenção</b>
 <ul>
-
 <li>Consumir água tratada.</li>
-
 <li>Lavar as mãos frequentemente.</li>
-
 <li>Lavar corretamente frutas e verduras.</li>
-
 <li>Manter os alimentos protegidos.</li>
-
 <li>Utilizar saneamento adequado.</li>
-
 <li>Evitar contato com água possivelmente contaminada.</li>
-
 <li>Eliminar locais com água parada.</li>
-
 </ul>
-
 </div>
-
 </section>
-
-
-
-<!-- SANEAMENTO -->
-
 <section id="saneamento" class="tab">
-
 <div class="section-title">
-
-<h2>🚰 Saneamento básico</h2>
-
-<p>
-Infraestrutura essencial para a saúde da população e
-para a proteção ambiental.
-</p>
-
+<h2>Saneamento básico</h2>
+<p>Infraestrutura essencial para a saúde da população e para a proteção ambiental.</p>
 </div>
-
-
 <div class="grid">
-
 <article class="card">
-
-<h3>💧 Abastecimento de água</h3>
-
-<p>
-Consiste na captação, tratamento e distribuição
-de água adequada para a população.
-</p>
-
+<h3>Abastecimento de água</h3>
+<p>Consiste na captação, tratamento e distribuição de água adequada para a população.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🚽 Esgotamento sanitário</h3>
-
-<p>
-Envolve a coleta, transporte, tratamento e destinação
-adequada do esgoto.
-</p>
-
+<h3>Esgotamento sanitário</h3>
+<p>Envolve a coleta, transporte, tratamento e destinação adequada do esgoto.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🗑️ Resíduos sólidos</h3>
-
-<p>
-Inclui a coleta, tratamento, reciclagem e destinação
-adequada dos resíduos produzidos pela sociedade.
-</p>
-
+<h3>Resíduos sólidos</h3>
+<p>Inclui a coleta, tratamento, reciclagem e destinação adequada dos resíduos produzidos pela sociedade.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🌧️ Drenagem urbana</h3>
-
-<p>
-Ajuda a controlar a água da chuva nas cidades,
-reduzindo problemas relacionados a alagamentos
-e enchentes.
-</p>
-
+<h3>Drenagem urbana</h3>
+<p>Ajuda a controlar a água da chuva nas cidades, reduzindo problemas relacionados a alagamentos e enchentes.</p>
 </article>
-
 </div>
-
-
 <div class="highlight">
-
-<b>🏥 Saneamento e saúde</b>
-
-<p>
-A falta de saneamento pode favorecer a contaminação
-da água e aumentar a exposição da população a
-diversos agentes causadores de doenças.
-</p>
-
-<p>
-Por isso, saneamento básico é uma importante medida
-de prevenção e promoção da saúde.
-</p>
-
+<b>Saneamento e saúde</b>
+<p>A falta de saneamento pode favorecer a contaminação da água e aumentar a exposição da população a diversos agentes causadores de doenças.</p>
+<p>Por isso, saneamento básico é uma importante medida de prevenção e promoção da saúde.</p>
 </div>
-
-
-<h2>📋 Comparação</h2>
-
-
+<h2>Comparação</h2>
 <div class="table-container">
-
 <table>
-
 <tr>
-
 <th>ETA</th>
-
 <th>ETE</th>
-
 </tr>
-
 <tr>
-
 <td>Trata água bruta.</td>
-
 <td>Trata esgoto.</td>
-
 </tr>
-
 <tr>
-
 <td>Produz água para abastecimento.</td>
-
 <td>Produz efluente tratado.</td>
-
 </tr>
-
 <tr>
-
 <td>Remove impurezas e microrganismos.</td>
-
 <td>Reduz matéria orgânica e poluentes.</td>
-
 </tr>
-
 <tr>
-
 <td>Utiliza processos físicos e químicos.</td>
-
 <td>Utiliza processos físicos, químicos e biológicos.</td>
-
 </tr>
-
 </table>
-
 </div>
-
 </section>
-
-
-
-<!-- MEIO AMBIENTE -->
-
 <section id="meioambiente" class="tab">
-
 <div class="section-title">
-
-<h2>🌎 Água e Meio Ambiente</h2>
-
-<p>
-Como as atividades humanas podem afetar os recursos hídricos.
-</p>
-
+<h2>Água e Meio Ambiente</h2>
+<p>Como as atividades humanas podem afetar os recursos hídricos.</p>
 </div>
-
-
 <div class="grid">
-
 <article class="card">
-
-<h3>🏭 Poluição industrial</h3>
-
-<p>
-Algumas atividades industriais podem gerar efluentes
-que precisam ser tratados antes de serem lançados
-no ambiente.
-</p>
-
+<h3>Poluição industrial</h3>
+<p>Algumas atividades industriais podem gerar efluentes que precisam ser tratados antes de serem lançados no ambiente.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🌾 Agricultura</h3>
-
-<p>
-O uso inadequado de fertilizantes e outros produtos
-pode contribuir para a contaminação de recursos
-hídricos.
-</p>
-
+<h3>Agricultura</h3>
+<p>O uso inadequado de fertilizantes e outros produtos pode contribuir para a contaminação de recursos hídricos.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🗑️ Lixo nos rios</h3>
-
-<p>
-Resíduos descartados incorretamente podem chegar
-a rios e córregos, prejudicando os organismos
-aquáticos e a qualidade da água.
-</p>
-
+<h3>Lixo nos rios</h3>
+<p>Resíduos descartados incorretamente podem chegar a rios e córregos, prejudicando os organismos aquáticos e a qualidade da água.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🛢️ Óleo de cozinha</h3>
-
-<p>
-O óleo não deve ser jogado na pia. O descarte incorreto
-pode dificultar o tratamento do esgoto e contribuir
-para problemas ambientais.
-</p>
-
+<h3>Óleo de cozinha</h3>
+<p>O óleo não deve ser jogado na pia. O descarte incorreto pode dificultar o tratamento do esgoto e contribuir para problemas ambientais.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🌳 Desmatamento</h3>
-
-<p>
-A retirada da vegetação próxima aos rios pode favorecer
-a erosão e o assoreamento dos cursos d'água.
-</p>
-
+<h3>Desmatamento</h3>
+<p>A retirada da vegetação próxima aos rios pode favorecer a erosão e o assoreamento dos cursos d'água.</p>
 </article>
-
-
 <article class="card">
-
-<h3>🌡️ Mudanças climáticas</h3>
-
-<p>
-Alterações no clima podem influenciar a disponibilidade
-de água, os períodos de chuva e os períodos de seca.
-</p>
-
+<h3>Mudanças climáticas</h3>
+<p>Alterações no clima podem influenciar a disponibilidade de água, os períodos de chuva e os períodos de seca.</p>
 </article>
-
 </div>
-
-
 <div class="highlight warning">
-
-<b>⚠️ O que podemos fazer?</b>
-
+<b>O que podemos fazer?</b>
 <ul>
-
 <li>Não jogar lixo em rios e córregos.</li>
-
 <li>Destinar corretamente óleo e medicamentos.</li>
-
 <li>Reduzir o desperdício de água.</li>
-
 <li>Evitar produtos em excesso.</li>
-
 <li>Preservar áreas de vegetação próximas aos rios.</li>
-
 <li>Participar de ações de educação ambiental.</li>
-
 </ul>
-
 </div>
-
 </section>
-
-
-
-<!-- CURIOSIDADES -->
-
 <section id="curiosidades" class="tab">
-
 <div class="section-title">
-
-<h2>💡 Curiosidades</h2>
-
-<p>
-Informações rápidas para entender melhor a importância da água.
-</p>
-
+<h2>Curiosidades</h2>
+<p>Informações rápidas para entender melhor a importância da água.</p>
 </div>
-
-
 <div class="curiosity-grid">
-
-
 <article class="curiosity">
-
-<h3>💧 Água não é infinita</h3>
-
-<p>
-Embora exista uma grande quantidade de água no planeta,
-a água disponível para consumo humano é limitada.
-</p>
-
+<h3>Água não é infinita</h3>
+<p>Embora exista uma grande quantidade de água no planeta, a água disponível para consumo humano é limitada.</p>
 </article>
-
-
 <article class="curiosity">
-
-<h3>🔬 O que é pH?</h3>
-
-<p>
-O pH é uma medida relacionada à acidez ou basicidade
-de uma solução. O controle do pH é importante em
-diversos processos de tratamento de água.
-</p>
-
+<h3>O que é pH?</h3>
+<p>O pH é uma medida relacionada à acidez ou basicidade de uma solução. O controle do pH é importante em diversos processos de tratamento de água.</p>
 </article>
-
-
 <article class="curiosity">
-
-<h3>🦠 Microrganismos</h3>
-
-<p>
-Nem todos os microrganismos são prejudiciais.
-Muitos participam de processos importantes na natureza
-e também no tratamento de esgoto.
-</p>
-
+<h3>Microrganismos</h3>
+<p>Nem todos os microrganismos são prejudiciais. Muitos participam de processos importantes na natureza e também no tratamento de esgoto.</p>
 </article>
-
-
 <article class="curiosity">
-
-<h3>♻️ Reciclagem</h3>
-
-<p>
-A reciclagem ajuda a diminuir a quantidade de resíduos
-enviados para aterros e pode reduzir o uso de matérias-primas.
-</p>
-
+<h3>Reciclagem</h3>
+<p>A reciclagem ajuda a diminuir a quantidade de resíduos enviados para aterros e pode reduzir o uso de matérias-primas.</p>
 </article>
-
-
 <article class="curiosity">
-
-<h3>🚿 Pequenos hábitos</h3>
-
-<p>
-Fechar a torneira enquanto escova os dentes e observar
-vazamentos são atitudes simples que ajudam a evitar
-desperdícios.
-</p>
-
+<h3>Pequenos hábitos</h3>
+<p>Fechar a torneira enquanto escova os dentes e observar vazamentos são atitudes simples que ajudam a evitar desperdícios.</p>
 </article>
-
-
 <article class="curiosity">
-
-<h3>🌎 Água e ecossistemas</h3>
-
-<p>
-Rios, lagos, nascentes e áreas úmidas são ambientes
-importantes para diversas espécies de plantas e animais.
-</p>
-
+<h3>Água e ecossistemas</h3>
+<p>Rios, lagos, nascentes e áreas úmidas são ambientes importantes para diversas espécies de plantas e animais.</p>
 </article>
-
 </div>
-
-
 <div class="highlight">
-
-<b>🎓 Conclusão do projeto</b>
-
-<p>
-A água está diretamente relacionada à saúde,
-ao meio ambiente e à qualidade de vida.
-</p>
-
-<p>
-A Química contribui para compreender e realizar
-processos de tratamento da água e do esgoto,
-enquanto a Biologia ajuda a compreender os
-microrganismos, as doenças e os ecossistemas.
-</p>
-
-<p>
-A pesquisa realizada com 109 pessoas também mostra
-que atitudes individuais podem contribuir para a
-preservação da água.
-</p>
-
-<p>
-Portanto, cuidar da água é uma responsabilidade
-coletiva que envolve população, escolas, empresas
-e poder público.
-</p>
-
+<b>Conclusão do projeto</b>
+<p>A água está diretamente relacionada à saúde, ao meio ambiente e à qualidade de vida.</p>
+<p>A Química contribui para compreender e realizar processos de tratamento da água e do esgoto, enquanto a Biologia ajuda a compreender os microrganismos, as doenças e os ecossistemas.</p>
+<p>A pesquisa realizada com 109 pessoas também mostra que atitudes individuais podem contribuir para a preservação da água.</p>
+<p>Portanto, cuidar da água é uma responsabilidade coletiva que envolve população, escolas, empresas e poder público.</p>
 </div>
-
 </section>
-
-
 </main>
-
-
-<!-- RODAPÉ -->
-
 <footer>
-
-<b>💧 Projeto escolar — Água, Meio Ambiente e Saúde</b>
-
-<br><br>
-
-<span class="small">
-Pesquisa: 109 respostas • Química • Biologia • Meio Ambiente • Saneamento
-</span>
-
-<br><br>
-
-<span class="small">
-Trabalho interdisciplinar sobre o uso consciente da água,
-tratamento, saúde e preservação ambiental.
-</span>
-
+<b>Projeto escolar — Água, Meio Ambiente e Saúde</b><br><br>
+<span class="small">Pesquisa: 109 respostas • Química • Biologia • Meio Ambiente • Saneamento</span><br><br>
+<span class="small">Trabalho interdisciplinar sobre o uso consciente da água, tratamento, saúde e preservação ambiental.</span>
 </footer>
-
-
 <script>
-
 function showTab(id,btn){
-
-document.querySelectorAll('.tab')
-.forEach(function(tab){
-
-tab.classList.remove('active');
-
-});
-
-
-document.querySelectorAll('nav button')
-.forEach(function(button){
-
-button.classList.remove('active');
-
-});
-
-
-document.getElementById(id)
-.classList.add('active');
-
+document.querySelectorAll('.tab').forEach(function(tab){tab.classList.remove('active');});
+document.querySelectorAll('nav button').forEach(function(button){button.classList.remove('active');});
+document.getElementById(id).classList.add('active');
 btn.classList.add('active');
-
-window.scrollTo({
-
-top:0,
-behavior:'smooth'
-});
+window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
 </body>
